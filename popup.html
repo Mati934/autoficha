@@ -276,6 +276,17 @@
             box-shadow: none;
             background: #f0f5f7;
         }
+        .version-nueva {
+            margin: -6px 0 0;
+            padding: 10px 12px;
+            border: 1px solid #f0d8a8;
+            border-radius: 10px;
+            background: #fff7e6;
+            color: #6b4a00;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
     </style>
 </head>
 
@@ -288,6 +299,7 @@
                 <p class="brand-caption">Inyector de fichas PTRAC · <span id="version"></span></p>
             </div>
         </header>
+        <p id="versionNueva" class="version-nueva" role="status" hidden></p>
         <div class="file-field">
             <label for="pdfFile">Ficha Veterinaria (PDF)</label>
             <input type="file" id="pdfFile" accept="application/pdf">

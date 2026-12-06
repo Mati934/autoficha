@@ -9,9 +9,35 @@
 
     globalThis.leerValoresOperativo = () => ({ ...valores });
 
+    // Compara con el manifest publicado en GitHub. Sin conexión o con error, no muestra nada.
+    const MANIFEST_PUBLICADO = 'https://raw.githubusercontent.com/Mati934/autoficha/main/manifest.json';
+    const partes = v => String(v).split('.').map(n => Number(n) || 0);
+    const esMayor = (a, b) => {
+        const [x, y] = [partes(a), partes(b)];
+        for (let i = 0; i < Math.max(x.length, y.length); i++) {
+            if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+        }
+        return false;
+    };
+    async function avisarVersionNueva() {
+        const aviso = document.getElementById('versionNueva');
+        if (!aviso) return;
+        try {
+            const respuesta = await fetch(MANIFEST_PUBLICADO, { cache: 'no-store' });
+            if (!respuesta.ok) return;
+            const { version } = await respuesta.json();
+            if (!esMayor(version, chrome.runtime.getManifest().version)) return;
+            aviso.textContent = `Hay una versión nueva (v${version}). Haz doble clic en actualizar.bat y luego recarga la extensión en chrome://extensions.`;
+            aviso.hidden = false;
+        } catch {
+            // Sin conexión: se revisa la próxima vez que se abra el popup.
+        }
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
         const version = document.getElementById('version');
         if (version) version.textContent = `v${chrome.runtime.getManifest().version}`;
+        avisarVersionNueva();
 
         const lista = document.getElementById('operativoCampos');
         const resumen = document.getElementById('operativoResumen');

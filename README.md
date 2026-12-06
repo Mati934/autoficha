@@ -8,13 +8,14 @@
 1. Instala [Git para Windows](https://git-scm.com/download/win) con las opciones por defecto.
 2. Abre una terminal en la carpeta donde quieras dejar la extensión (por ejemplo, Documentos) y ejecuta:
    ```
-   git clone <URL-del-repositorio> AutoFicha
+   git clone https://github.com/Mati934/autoficha.git AutoFicha
    ```
 3. Copia **`config.json`** dentro de la carpeta `AutoFicha`. Ese archivo trae la clave de Gemini: te lo pasa Mati aparte y nunca se sube al repositorio. El formato está en `config.example.json`.
 4. Abre `chrome://extensions` (en Brave `brave://extensions`) y activa **Modo de desarrollador**.
 5. Pulsa **Cargar extensión sin empaquetar** y elige la carpeta `AutoFicha`.
 
 **Para actualizar**
+Cuando hay una versión nueva publicada, el popup lo avisa con un recuadro amarillo.
 1. Haz doble clic en **`actualizar.bat`** dentro de la carpeta. Hace el `git pull`.
 2. En `chrome://extensions`, pulsa el botón de recargar (↻) de AutoFicha, o reinicia el navegador.
 3. Comprueba que el popup muestre la versión nueva junto al nombre.
@@ -133,7 +134,8 @@ Formato `MAYOR.MENOR.PARCHE`: PARCHE para arreglos, MENOR para funciones nuevas 
 
 ### 1.2.0 — 2026-12-06
 - La clave de Gemini sale del código y pasa a `config.json`, que se entrega aparte y no se sube al repositorio. **Al actualizar desde 1.1.0 o antes, copia `config.json` en la carpeta.**
-- El código queda en un repositorio git. Se actualiza con `actualizar.bat` (git pull) y ↻.
+- El código queda en el repositorio público https://github.com/Mati934/autoficha. Se actualiza con `actualizar.bat` (git pull) y ↻.
+- El popup avisa cuando hay una versión nueva publicada.
 
 ### 1.1.0 — 2026-12-06
 - Nuevo: **Valores del operativo**. Fija en el popup los datos que son iguales en todas las fichas (región, comuna, técnica por sexo, veterinario, estado de egreso, etc.). Se guardan entre fichas, y se avisa si la ficha dice otra cosa.
