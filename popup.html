@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AutoFicha</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 360px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: #182b3a;
+            background: #eaf2f6;
+        }
+
+        body {
+            padding: 12px;
+        }
+
+        .container {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 22px;
+            background: #ffffff;
+            border: 1px solid #dce8ee;
+            border-radius: 20px;
+            box-shadow: 0 12px 32px rgba(28, 61, 79, 0.14), 0 2px 6px rgba(28, 61, 79, 0.06);
+        }
+
+        .container::before {
+            position: absolute;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #087e8b, #24a89a);
+            content: "";
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            place-items: center;
+            border-radius: 14px;
+            background: #e5f4f2;
+            color: #087e8b;
+            font-size: 19px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            margin: 0;
+            color: #173849;
+            font-size: 17px;
+            font-weight: 750;
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .brand-caption {
+            margin: 4px 0 0;
+            color: #5b6f7c;
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        label {
+            margin-bottom: 8px;
+            display: block;
+            color: #294657;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            min-height: 48px;
+            padding: 8px;
+            border: 1px dashed #b7ccd5;
+            border-radius: 12px;
+            outline: none;
+            background: #f7fafb;
+            color: #4f6573;
+            font-size: 12px;
+            transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button {
+            margin-right: 9px;
+            padding: 7px 10px;
+            border: 0;
+            border-radius: 8px;
+            background: #e6f1f3;
+            color: #176b76;
+            font: inherit;
+            font-weight: 700;
+            transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        input[type="file"]::file-selector-button:hover {
+            background: #d7e9eb;
+        }
+
+        input[type="file"]:hover,
+        input[type="file"]:focus-visible {
+            border-color: #168895;
+            background: #f3f9fa;
+            box-shadow: 0 0 0 3px rgba(22, 136, 149, 0.1);
+        }
+
+        button {
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 16px;
+            border: 0;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #087e8b, #119b8e);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1px;
+            box-shadow: 0 6px 14px rgba(8, 126, 139, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+
+        button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            filter: brightness(1.04);
+            box-shadow: 0 8px 18px rgba(8, 126, 139, 0.28);
+        }
+
+        button:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 3px 8px rgba(8, 126, 139, 0.2);
+        }
+
+        button:focus-visible {
+            outline: 3px solid rgba(8, 126, 139, 0.25);
+            outline-offset: 3px;
+        }
+
+        button:disabled {
+            background: #a8c9c9;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        #status {
+            min-height: 16px;
+            margin: -8px 0 0;
+            color: #397b91;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.4;
+            text-align: center;
+        }
+
+        .error {
+            color: #c34444 !important;
+        }
+
+        .success {
+            color: #25805b !important;
+        }
+
+        .info {
+            color: #397b91;
+        }
+
+        .warning {
+            color: #946000 !important;
+        }
+        .operativo {
+            border: 1px solid #dce8ee;
+            border-radius: 12px;
+            background: #f7fafb;
+        }
+
+        .operativo summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 12px;
+            color: #294657;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .contador {
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #e6edf0;
+            color: #4f6573;
+            font-size: 12px;
+        }
+
+        .contador.activo {
+            background: #d7efe9;
+            color: #176b5e;
+        }
+
+        .operativo-cuerpo {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 320px;
+            overflow-y: auto;
+            padding: 0 12px 12px;
+        }
+
+        .ayuda {
+            margin: 0;
+            color: #4f6573;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .fila label {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .fila select,
+        .fila input[type="text"] {
+            width: 100%;
+            padding: 7px 8px;
+            border: 1px solid #c9d9e0;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #182b3a;
+            font: inherit;
+            font-size: 12px;
+        }
+
+        .casillas label {
+            margin: 2px 0 0 18px;
+            font-weight: 500;
+        }
+
+        .boton-secundario {
+            min-height: 32px;
+            padding: 6px 10px;
+            border: 1px solid #c9d9e0;
+            background: #ffffff;
+            color: #294657;
+            font-size: 12px;
+            box-shadow: none;
+        }
+
+        .boton-secundario:hover:not(:disabled) {
+            transform: none;
+            box-shadow: none;
+            background: #f0f5f7;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="brand-mark" aria-hidden="true">AF</div>
+            <div>
+                <h1 class="brand-name">AutoFicha</h1>
+                <p class="brand-caption">Inyector de fichas PTRAC · <span id="version"></span></p>
+            </div>
+        </header>
+        <div class="file-field">
+            <label for="pdfFile">Ficha Veterinaria (PDF)</label>
+            <input type="file" id="pdfFile" accept="application/pdf">
+        </div>
+        <details class="operativo">
+            <summary>Valores del operativo <span id="operativoResumen" class="contador">ninguno</span></summary>
+            <div class="operativo-cuerpo">
+                <p class="ayuda">Lo que sea igual en todas las fichas de este operativo. Se completa siempre con este valor
+                    y se recuerda para las siguientes fichas. Si la ficha dice otra cosa, la página lo avisa.</p>
+                <div id="operativoCampos"></div>
+                <button id="operativoQuitar" class="boton-secundario" type="button" hidden>Quitar todos</button>
+            </div>
+        </details>
+        <button id="btnProcesar">Extraer e Inyectar</button>
+        <div id="status"></div>
+    </div>
+    <script src="catalogo.js"></script>
+    <script src="operativo.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

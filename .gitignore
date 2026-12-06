@@ -1,0 +1,13 @@
+# Secretos: se pasan aparte (Discord), nunca al repositorio
+config.json
+
+# Volcados del formulario con datos de personas reales
+message*.txt
+
+# Fichas reales para medir precisión: solo local
+ejemplos/*
+!ejemplos/README.md
+!ejemplos/plantilla.json
+
+*.zip
+node_modules/
